@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(gpu_policy LANGUAGES CXX)
+enable_testing()
+add_executable(policy_tests tests/policy.cpp)
+target_include_directories(policy_tests PRIVATE src)
+target_compile_features(policy_tests PRIVATE cxx_std_17)
+add_test(NAME policy COMMAND policy_tests)
